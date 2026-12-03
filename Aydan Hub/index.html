@@ -190,6 +190,21 @@ body{background:var(--wall) fixed; background-color:var(--wall-base); color:var(
 .sec,.meta b,.gc b{color:var(--ink)} .gc span,.meta span{color:var(--soft)} .tagline{color:var(--soft)}
 .searchpill svg{stroke:var(--ac)} .searchpill input{color:var(--ink)}
 .sheet h4,.sheet a.row{color:var(--ink)} .sheet input,.sheet textarea{background:rgba(255,255,255,.18); border-color:var(--g-bd); color:var(--ink)}
+
+.bwrap{position:relative;margin:18px 0}
+.bwrap .banners{margin:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;will-change:scroll-position;scroll-snap-stop:always;touch-action:pan-x pan-y}
+.bwrap .feat{transform:translateZ(0);backface-visibility:hidden}
+.bnav{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+ .bnav{position:absolute;top:50%;transform:translateY(-50%) scale(.9);z-index:5;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.67)}
+ .bnav.l{left:16px}.bnav.r{right:16px}
+ .bnav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ .bwrap:hover .bnav{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+ .bnav:hover{background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.22))}
+ .bnav:active{transform:translateY(-50%) scale(.94)}
+ .bwrap.single .bnav{display:none}
+ .bwrap:not(.single) .bnav{display:grid}
+}
     </style>
 </head>
 <body>
@@ -401,7 +416,7 @@ body{background:var(--wall) fixed; background-color:var(--wall-base); color:var(
                 h = `<h3 class="sec">Results</h3>` + (found.length ? `<div class="apps">${found.map(appRow).join('')}</div>` : `<p class="empty">No results for that search.</p>`);
             } else {
                 const apps = by('APPS'), games = by('GAMES'), links = by('LINK'), home = by('HOME');
-                if (chip === 'all' && home.length) h += `<div class="banners">${home.map(banner).join('')}</div>`;
+                if (chip === 'all' && home.length) h += `<div class="bwrap${home.length < 2 ? ' single' : ''}"><div class="banners">${home.map(banner).join('')}</div><button type="button" class="bnav l" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bnav r" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
                 if ((chip === 'all' || chip === 'apps') && apps.length) h += `<h3 class="sec">${chip === 'all' ? 'Popular apps' : 'Apps'}</h3><div class="apps">${apps.map(appRow).join('')}</div>`;
                 if ((chip === 'all' || chip === 'games') && games.length) h += `<h3 class="sec">Games</h3><div class="rail${chip === 'games' ? ' wrapped' : ''}">${games.map(gameCard).join('')}</div>`;
                 if (chip === 'links' && links.length) h += `<h3 class="sec">Descriptions</h3><div class="apps">${links.map(appRow).join('')}</div>`;
@@ -447,6 +462,15 @@ body{background:var(--wall) fixed; background-color:var(--wall-base); color:var(
             if (!was) { sh.classList.add('open'); b.classList.add('on'); }
         }));
         document.addEventListener('click', (e) => { if (!e.target.closest('.foot')) closeSheets(); });
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('.bnav'); if (!b) return;
+            const r = b.parentNode.querySelector('.banners'); if (!r) return;
+            const dir = +b.getAttribute('data-dir'), w = r.clientWidth + 12;
+            const atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4;
+            if (dir > 0 && atEnd) r.scrollTo({ left: 0, behavior: 'smooth' });
+            else if (dir < 0 && r.scrollLeft <= 4) r.scrollTo({ left: r.scrollWidth, behavior: 'smooth' });
+            else r.scrollBy({ left: dir * w, behavior: 'smooth' });
+        });
         const ASK_ERR = { links: 'Please remove links from your message.', busy: 'Too many questions right now. Try again in a few minutes.', bad_name: 'Please enter your name.', bad_body: 'Please write your question (2 to 1000 characters).', bad_contact: 'The contact detail is too long.' };
         document.getElementById('ask-form').addEventListener('submit', async function (e) {
             e.preventDefault();
