@@ -205,6 +205,12 @@ body{background:var(--wall) fixed; background-color:var(--wall-base); color:var(
  .bwrap.single .bnav{display:none}
  .bwrap:not(.single) .bnav{display:grid}
 }
+
+.sheet.coffee{width:auto;padding:10px 10px 10px;border-radius:26px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px rgba(155,92,255,.35);animation:cfloat 3.2s ease-in-out infinite}
+.sheet.coffee h4{font-size:.8rem;margin:0 0 7px;font-weight:700}
+.sheet.coffee img{display:block;width:150px;height:150px;border-radius:19px}
+@keyframes cfloat{50%{transform:translateX(-50%) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.sheet.coffee{animation:none}}
     </style>
 </head>
 <body>
@@ -254,10 +260,12 @@ body{background:var(--wall) fixed; background-color:var(--wall-base); color:var(
                 <p id="ask-msg" role="status"></p>
             </form></div>
         <div class="sheet" id="sheet-soc"><h4>Follow çábTech</h4><div class="soc" id="soc-links"></div></div>
+        <div class="sheet coffee" id="sheet-coffee"><h4>Buy me a coffee</h4><img src="qr.png" alt="Payment QR code for buying me a coffee" width="150" height="150" loading="lazy"></div>
         <div class="bar-icons">
             <button class="bi" type="button" data-sheet="contact" aria-label="Contact us"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
             <button class="bi" type="button" data-sheet="ask" aria-label="Ask a question"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></button>
             <button class="bi" type="button" data-sheet="soc" aria-label="Social media"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button>
+            <button class="bi" type="button" data-sheet="coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></button>
         </div>
         <div class="tagline">&copy; çábTech &middot; Let's Sail into Technology</div>
     </div>
