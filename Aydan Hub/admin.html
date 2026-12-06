@@ -57,6 +57,8 @@
         .btn-delete, .btn-edit { width: auto; margin: 0; background: none; box-shadow: none; font-size: 0.7rem; padding: 6px 12px; flex-shrink: 0; }
         .btn-delete { color: #ff4d4d; border: 1px solid #ff4d4d; }
         .btn-edit { color: #cfc4ff; border: 1px solid #7d5fff; }
+        .legal-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .legal-btn { flex: 1; text-transform: uppercase; font-size: 0.7rem; display: block; text-align: center; text-decoration: none; color: inherit; border-radius: 14px; font-weight: 800; box-sizing: border-box; }
         .btn-ghost { background: none; box-shadow: none; border: 1px solid rgba(255,255,255,0.2); font-size: 0.75rem; padding: 10px; }
         .gl-box { margin: 14px 0 6px; padding: 12px 14px 6px; border: 1px solid rgba(125,95,255,0.4); border-radius: 16px; background: rgba(125,95,255,0.07); }
         .gl-box .gl-n { color: #cfc4ff; font-size: 0.75rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; margin: 4px 0 0; }
@@ -261,6 +263,10 @@
                 <p class="msg" id="ping-msg"></p>
                 <button class="btn-ghost" id="logout-btn">Log out</button>
                 <p class="links"><a href="index.html">← Back to Site</a></p>
+                <div class="legal-btns">
+                    <a class="btn-ghost legal-btn" href="terms.html" target="_blank" rel="noopener">Terms of Service</a>
+                    <a class="btn-ghost legal-btn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+                </div>
             </div>
 
             <details class="manage" id="manage">
