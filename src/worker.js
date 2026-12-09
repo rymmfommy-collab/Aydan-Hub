@@ -166,6 +166,29 @@ dl,ul.links a,.cm li,form.cf{ -webkit-backdrop-filter:blur(var(--blur)) saturate
 ul.links .go{border-radius:999px}
 .cm .rep{background:rgba(255,255,255,.12)}
 .crumbs a{color:var(--accent)} h2{color:var(--accent)}
+/* PERFORMANCE: same look, much less work for the phone while scrolling */
+:root,:root[data-theme="dark"]{--g-sh-lite:0 4px 14px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3)}
+:root[data-theme="light"]{--g-sh-lite:0 4px 14px rgba(80,60,180,.12), inset 0 1px 0 rgba(255,255,255,.9)}
+body{background:none; background-color:var(--wall-base)}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--wall); transform:translateZ(0)}
+dl,ul.links a,.cm li,form.cf{-webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--g-sh-lite)}
+.site-head{-webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%)}/* PALETTE C: charcoal + sand, one blue accent (only on things to click) */
+:root,:root[data-theme="dark"]{--pc-bg:#1E1E1C;--pc-tile:#2A2926;--pc-tile2:#34322E;--pc-ink:#D8CBB3;--pc-soft:#A39A88;--pc-bd:rgba(216,203,179,.14);--pc-ac:#2F6BFF}
+:root[data-theme="light"]{--pc-bg:#D8CBB3;--pc-tile:#E8DFCC;--pc-tile2:#D2C4A9;--pc-ink:#1E1E1C;--pc-soft:#5D5647;--pc-bd:rgba(30,30,28,.12);--pc-ac:#2F6BFF}
+:root,:root[data-theme]{--ink:var(--pc-ink);--soft:var(--pc-soft);--desc:var(--pc-ink);--accent:var(--pc-ink);--qtext:var(--pc-ink);--gold:var(--pc-soft);--teal:var(--pc-soft);--ac:var(--pc-ac);--g-bg:var(--pc-tile);--g-bg2:var(--pc-tile);--g-bd:var(--pc-bd);--g-sh:none;--g-sh-lite:none;--g-menu:var(--pc-bg);--wall:none;--wall-base:var(--pc-bg);--input-bg:var(--pc-tile2);--input-border:var(--pc-bd);--p:var(--pc-ac);--s:var(--pc-ac)}
+body{background:var(--pc-bg)!important;color:var(--pc-ink)} body::before{display:none!important}
+.site-head,dl,ul.links a,.cm li,form.cf{background:var(--pc-tile)!important;border-color:var(--pc-bd)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--pc-ink)}
+.icon-btn,.icon-btn.round{background:transparent!important;border-color:var(--pc-bd)!important;color:var(--pc-ink)!important} .icon-btn svg{stroke:var(--pc-ink)!important}
+.kicker,.brand-tag{color:var(--pc-soft)!important} .brand-name,h1,.cm .who,ul.links .n,dd{color:var(--pc-ink)!important}
+h2{color:var(--pc-ink)!important} .crumbs a{color:var(--pc-ac)!important}
+.btn,ul.links .go,form.cf button{background:var(--pc-ac)!important;color:#fff!important;box-shadow:none!important}
+.tag{background:var(--pc-tile2)!important;color:var(--pc-ink)!important}
+.icon{background:var(--pc-tile2)!important;border:1px solid var(--pc-bd)!important;box-shadow:none!important}
+.cm .q{background:var(--pc-tile2)!important;color:var(--pc-ink)!important}
+.cm .rep{background:var(--pc-tile2)!important;border-left-color:var(--pc-ac)!important} .cm .rep b{color:var(--pc-ink)!important}
+form.cf input,form.cf textarea,form.cf select{background:var(--pc-tile2)!important;color:var(--pc-ink)!important;border-color:var(--pc-bd)!important}
+.menu{background:var(--pc-bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important} .menu a{color:var(--pc-ink)!important}
+.note,dt,.when,ul.links .d{color:var(--pc-soft)!important}
 `;
 
 function layout({ title, description, canonical, image, robots, jsonLd, body }) {
@@ -176,7 +199,7 @@ function layout({ title, description, canonical, image, robots, jsonLd, body }) 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#07051a">
+<meta name="theme-color" content="#1E1E1C">
 <script>(function(){var t='dark';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 ${robots ? `<meta name="robots" content="${esc(robots)}">` : ''}
 <link rel="canonical" href="${esc(canonical)}">
