@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>çábTech Admin</title>
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/webp" href="favicon.webp">
     <link rel="manifest" href="admin-manifest.json">
     <meta name="theme-color" content="#ffffff">
     <meta name="application-name" content="çábTech Admin">
     <meta name="apple-mobile-web-app-title" content="çábTech Admin">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <script>(function(){var t='light';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+    <script>(function(){var t='dark';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -290,6 +290,7 @@
         const SUPABASE_URL = 'https://tvasdkfdizdwkroatgno.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_UQ0g7DJ4_Um1nrAEd6z4nA_LnMUIcSA';
         const BUCKET = 'photos';
+        const ADMIN_EMAIL = 'rymmfommy@gmail.com';
         const MAX_BYTES = 15 * 1024 * 1024; // 15 MB in; photos are shrunk before upload
         const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
@@ -327,10 +328,20 @@
             if (loggedIn) { try { localStorage.setItem('notrack', '1'); } catch (e) {} loadList(); loadComments(); loadQuestions(); loadVisits(); }
         }
 
+        async function verifyAdminSession() {
+            const { data, error } = await supabaseClient.auth.getSession();
+            const user = data && data.session && data.session.user;
+            const allowed = !error && user && String(user.email || '').toLowerCase() === ADMIN_EMAIL;
+            if (user && !allowed) await supabaseClient.auth.signOut();
+            showView(!!allowed);
+            if (user && !allowed) say('login-msg', 'This account is not authorised for the admin dashboard.', 'err');
+        }
+
         async function login() {
             const email = $('email').value.trim();
             const password = $('password').value;
             if (!email || !password) return say('login-msg', 'Enter email and password', 'err');
+            if (email.toLowerCase() !== ADMIN_EMAIL) return say('login-msg', 'This account is not authorised for the admin dashboard.', 'err');
             $('login-btn').disabled = true;
             say('login-msg', 'Logging in...');
             const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -338,7 +349,7 @@
             if (error) return say('login-msg', 'Login failed: ' + error.message, 'err');
             $('password').value = '';
             say('login-msg', '');
-            showView(true);
+            await verifyAdminSession();
         }
 
         async function logout() {
@@ -466,6 +477,7 @@
             buildDestOptions('');
             toggleHomeDest();
             $('photo').value = '';
+            if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
             $('preview').style.display = 'none';
             $('form-title').textContent = 'UPLOAD';
             $('save-btn').textContent = 'Push to Hub';
@@ -692,68 +704,92 @@
             const title = $('title').value.trim();
             const category = $('category').value;
             const gl = readGameLinks();
-            const dest = $('category').value === 'HOME' ? $('dest').value : '';
+            const dest = category === 'HOME' ? $('dest').value : '';
             const link = dest || webUrl($('url').value.trim()) || (gl.links[0] && gl.links[0].url) || null;
             const file = $('photo').files[0];
             let image_url = $('image_url').value.trim();
+            const oldItem = editingId ? itemsById[String(editingId)] : null;
+            const oldImageUrl = oldItem && oldItem.image_url ? oldItem.image_url : '';
+            let uploadedPath = null;
 
             if (!title) return say('save-msg', 'Add a title', 'err');
             if (gl.error) return say('save-msg', gl.error, 'err');
             if (!link) return say('save-msg', 'The link must start with https://', 'err');
-            if (!file && !webUrl(image_url)) return say('save-msg', 'Pick a photo or paste an image link', 'err');
+            if (image_url && !webUrl(image_url)) return say('save-msg', 'Image link must start with http:// or https://', 'err');
+            if (!file && !webUrl(image_url) && !webUrl(oldImageUrl)) return say('save-msg', 'Pick a photo or paste an image link', 'err');
             if (file) {
                 if (!ALLOWED_TYPES.includes(file.type)) return say('save-msg', 'Photo must be JPG, PNG, WEBP or GIF', 'err');
                 if (file.size > MAX_BYTES) return say('save-msg', 'Photo is too big (max 15 MB)', 'err');
             }
+            // If editing without selecting a replacement, keep the current image.
+            if (!file && !image_url && oldImageUrl) image_url = oldImageUrl;
 
             let slug = slugify($('slug').value.trim() || title);
             if (!slug) slug = 'item-' + Math.random().toString(36).slice(2, 8);
 
             $('save-btn').disabled = true;
             say('save-msg', file ? 'Uploading photo...' : 'Saving...');
-
             try {
                 if (file) {
                     say('save-msg', 'Resizing photo...');
                     const tile = await toTile(file, category === 'HOME');
+                    if (!tile || !tile.blob) throw new Error('The selected image could not be processed.');
                     say('save-msg', 'Uploading photo...');
-                    const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + tile.ext;
-                    const { error: upErr } = await supabaseClient.storage.from(BUCKET).upload(path, tile.blob, { contentType: tile.type });
+                    uploadedPath = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + tile.ext;
+                    const { error: upErr } = await supabaseClient.storage.from(BUCKET).upload(uploadedPath, tile.blob, { contentType: tile.type, upsert: false });
                     if (upErr) throw upErr;
-                    image_url = supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+                    image_url = supabaseClient.storage.from(BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
                 }
 
                 const build = s => ({
                     title, image_url, category, url: link, slug: s, links: gl.links,
-                    description: orNull('description'),
-                    version: orNull('version'),
-                    developer: orNull('developer'),
-                    license: orNull('license'),
-                    size: orNull('size')
+                    description: orNull('description'), version: orNull('version'),
+                    developer: orNull('developer'), license: orNull('license'), size: orNull('size')
                 });
                 const write = s => editingId
                     ? supabaseClient.from('files').update(build(s)).eq('id', editingId)
                     : supabaseClient.from('files').insert([build(s)]);
 
                 let { error } = await write(slug);
-                // 23505 = that page address is already taken: add a short suffix and try once more
                 if (error && error.code === '23505') {
                     slug = slug + '-' + Math.random().toString(36).slice(2, 6);
                     ({ error } = await write(slug));
                 }
                 if (error) throw error;
 
+                // Delete the previous bucket object only after the database write succeeded.
+                // External image URLs are left untouched.
+                if (oldImageUrl && oldImageUrl !== image_url) {
+                    const oldPath = storageObjectPath(oldImageUrl);
+                    if (oldPath) {
+                        const { error: removeError } = await supabaseClient.storage.from(BUCKET).remove([oldPath]);
+                        if (removeError) console.warn('Old image cleanup failed:', removeError.message);
+                    }
+                }
                 const wasEditing = !!editingId;
                 resetForm();
                 say('save-msg', wasEditing ? 'Changes saved.' : 'Saved. It is live on the site.', 'ok');
-                loadList();
-                // Quietly tell search engines about the new or changed page
+                await loadList();
                 pingSearch({ slugs: [slug] });
             } catch (e) {
+                // Avoid leaving newly uploaded, unreferenced objects after a failed database write.
+                if (uploadedPath) {
+                    const { error: cleanupError } = await supabaseClient.storage.from(BUCKET).remove([uploadedPath]);
+                    if (cleanupError) console.warn('Temporary image cleanup failed:', cleanupError.message);
+                }
                 say('save-msg', 'Failed: ' + (e.message || e), 'err');
             } finally {
                 $('save-btn').disabled = false;
             }
+        }
+
+        function storageObjectPath(publicUrl) {
+            try {
+                const u = new URL(publicUrl);
+                const marker = '/storage/v1/object/public/' + BUCKET + '/';
+                const at = u.pathname.indexOf(marker);
+                return at < 0 ? null : decodeURIComponent(u.pathname.slice(at + marker.length));
+            } catch (e) { return null; }
         }
 
         // ---------- Delete ----------
@@ -763,11 +799,11 @@
             const { error } = await supabaseClient.from('files').delete().eq('id', id);
             if (error) return alert('Delete failed: ' + error.message);
 
-            // Also remove the photo file if it lives in our bucket
-            const marker = '/storage/v1/object/public/' + BUCKET + '/';
-            if (row && row.image_url && row.image_url.includes(marker)) {
-                const path = decodeURIComponent(row.image_url.split(marker)[1].split('?')[0]);
-                await supabaseClient.storage.from(BUCKET).remove([path]);
+            // Also remove the photo file if it lives in our bucket.
+            const photoPath = row && row.image_url ? storageObjectPath(row.image_url) : null;
+            if (photoPath) {
+                const { error: photoError } = await supabaseClient.storage.from(BUCKET).remove([photoPath]);
+                if (photoError) console.warn('Deleted item, but its photo cleanup failed:', photoError.message);
             }
             if (String(editingId) === String(id)) resetForm();
             loadList();
@@ -796,11 +832,15 @@
             const ed = e.target.closest('.btn-edit');
             if (ed) startEdit(ed.dataset.id);
         });
+        let previewObjectUrl = null;
         $('photo').addEventListener('change', () => {
             const f = $('photo').files[0];
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
             const p = $('preview');
             if (!f) { p.style.display = 'none'; return; }
-            p.style.backgroundImage = "url('" + URL.createObjectURL(f) + "')";
+            previewObjectUrl = URL.createObjectURL(f);
+            p.style.backgroundImage = "url('" + previewObjectUrl + "')";
             p.style.display = 'block';
             fitPreview();
         });
@@ -813,7 +853,11 @@
         toggleGameLinks();
         buildDestOptions('');
         toggleHomeDest();
-        supabaseClient.auth.getSession().then(({ data }) => showView(!!data.session));
+        verifyAdminSession();
+        supabaseClient.auth.onAuthStateChange(function (_event, session) {
+            const user = session && session.user;
+            if (!user || String(user.email || '').toLowerCase() !== ADMIN_EMAIL) showView(false);
+        });
     </script>
 </body>
 </html>

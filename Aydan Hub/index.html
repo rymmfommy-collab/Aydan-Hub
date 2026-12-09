@@ -7,7 +7,7 @@
     <title>çábTech | Let's Sail into Technology</title>
     <meta name="description" content="çábTech: apps, games and links, each with details and an official download link.">
     <meta name="theme-color" content="#1E1E1C">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/webp" href="favicon.webp">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="application-name" content="çábTech">
@@ -251,7 +251,7 @@ body{background:var(--pc-bg)!important;color:var(--pc-ink)} body::before{display
 
     <header class="site-head">
         <div class="site-row">
-            <a class="logo" href="/" aria-label="çábTech home"><img src="logo.png" alt="çábTech logo"></a>
+            <a class="logo" href="/" aria-label="çábTech home"><img src="logo.webp" alt="çábTech logo"></a>
             <a class="site-title" href="/">
                 <div class="kicker">Digital Hub</div>
                 <div class="brand-name">çábTech</div>
@@ -305,6 +305,15 @@ body{background:var(--pc-bg)!important;color:var(--pc-ink)} body::before{display
     </div>
 
     <script>
+        // Register the public-site service worker. Admin, API and dynamic item pages are never cached.
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (err) {
+                    console.warn('Service worker registration failed:', err);
+                });
+            });
+        }
+
         const SUPABASE_URL = 'https://tvasdkfdizdwkroatgno.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_UQ0g7DJ4_Um1nrAEd6z4nA_LnMUIcSA';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
