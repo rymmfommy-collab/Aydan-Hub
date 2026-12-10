@@ -747,15 +747,18 @@
                     developer: orNull('developer'), license: orNull('license'), size: orNull('size')
                 });
                 const write = s => editingId
-                    ? supabaseClient.from('files').update(build(s)).eq('id', editingId)
-                    : supabaseClient.from('files').insert([build(s)]);
+                    ? supabaseClient.from('files').update(build(s)).eq('id', editingId).select('id')
+                    : supabaseClient.from('files').insert([build(s)]).select('id');
 
-                let { error } = await write(slug);
+                let { error, data: savedRows } = await write(slug);
                 if (error && error.code === '23505') {
                     slug = slug + '-' + Math.random().toString(36).slice(2, 6);
-                    ({ error } = await write(slug));
+                    ({ error, data: savedRows } = await write(slug));
                 }
                 if (error) throw error;
+                if (!savedRows || savedRows.length !== 1) {
+                    throw new Error('No item was updated. It may have been deleted; refresh the list and try again.');
+                }
 
                 // Delete the previous bucket object only after the database write succeeded.
                 // External image URLs are left untouched.
@@ -786,9 +789,11 @@
         function storageObjectPath(publicUrl) {
             try {
                 const u = new URL(publicUrl);
+                const expectedOrigin = new URL(SUPABASE_URL).origin;
                 const marker = '/storage/v1/object/public/' + BUCKET + '/';
-                const at = u.pathname.indexOf(marker);
-                return at < 0 ? null : decodeURIComponent(u.pathname.slice(at + marker.length));
+                if (u.origin !== expectedOrigin || !u.pathname.startsWith(marker)) return null;
+                const objectPath = decodeURIComponent(u.pathname.slice(marker.length));
+                return objectPath && !objectPath.split('/').some(part => part === '.' || part === '..') ? objectPath : null;
             } catch (e) { return null; }
         }
 

@@ -27,6 +27,16 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 .shadow{display:none}
 @media (min-width:1000px){.shadow{display:block;position:absolute;right:62%;bottom:0;width:112%;height:auto;pointer-events:none;filter:brightness(0);opacity:.11;-webkit-mask-image:radial-gradient(circle,#000 1px,transparent 1.5px);mask-image:radial-gradient(circle,#000 1px,transparent 1.5px);-webkit-mask-size:4px 4px;mask-size:4px 4px}}
 .page.dark .shadow{filter:brightness(0) invert(1);opacity:.09}
+
+.coffee-popover{position:relative;}
+.coffee-trigger{list-style:none;cursor:pointer;padding:12px 16px;border-radius:12px;}
+.coffee-trigger::-webkit-details-marker{display:none;}
+.coffee-trigger:hover{background:var(--ghost);}
+.coffee-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(280px,calc(100vw - 56px));box-sizing:border-box;padding:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.2);}
+.coffee-title{margin:0 0 4px;font-weight:800;font-size:1rem;}
+.coffee-copy{margin:0;color:var(--muted);font-size:.88rem;}
+.coffee-panel img{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:1;object-fit:contain;margin:12px auto;background:#fff;border-radius:12px;}
+.coffee-full-qr{display:block;text-align:center;padding:9px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem;}
 </style>
 </head>
 <body>
@@ -40,7 +50,15 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 <button type="button" id="theme" aria-label="Switch between light and dark mode" style="width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--pill); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="moon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 15.5A9 9 0 0 1 8.500 4a9 9 0 1 0 11.500 11.500Z"></path></svg><svg class="sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"></path></svg></button>
 <details style="position: relative; z-index: 3">
 <summary aria-label="Menu" style="list-style: none; cursor: pointer; width: 48px; height: 48px; border-radius: 999px; background: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" style="stroke: var(--bg)"><path d="M2 2h18M2 8h18M2 14h18" stroke-width="2.5" stroke-linecap="round"></path></svg></summary>
-<nav style="position: absolute; right: 0; top: 58px; min-width: 220px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.18)"><a href="/games" style="padding: 12px 16px">Games</a><a href="/apps" style="padding: 12px 16px">Apps</a><a href="/descriptions" style="padding: 12px 16px">Descriptions</a><a href="/contact" style="padding: 12px 16px">Contact</a><a href="/ask" style="padding: 12px 16px">Ask us</a><a href="/socials" style="padding: 12px 16px">Follow Us</a><a href="https://x.cabtech.workers.dev/qr.png" target="_blank" rel="noopener" style="padding: 12px 16px">Coffee</a></nav>
+<nav style="position: absolute; right: 0; top: 58px; min-width: 220px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.18)"><a href="/games" style="padding: 12px 16px">Games</a><a href="/apps" style="padding: 12px 16px">Apps</a><a href="/descriptions" style="padding: 12px 16px">Descriptions</a><a href="/contact" style="padding: 12px 16px">Contact</a><a href="/ask" style="padding: 12px 16px">Ask us</a><a href="/socials" style="padding: 12px 16px">Follow Us</a><details class="coffee-popover">
+<summary class="coffee-trigger">Coffee</summary>
+<div class="coffee-panel" role="dialog" aria-label="Support çábTech">
+  <p class="coffee-title">Buy çábTech a Coffee</p>
+  <p class="coffee-copy">Scan the QR code to support our next update.</p>
+  <img src="/qr.png" alt="QR code for supporting çábTech" width="293" height="293" loading="lazy">
+  <a class="coffee-full-qr" href="/qr.png" target="_blank" rel="noopener">Open full-size QR</a>
+</div>
+</details></nav>
 </details>
 </div>
 </header>

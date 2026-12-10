@@ -89,11 +89,17 @@ create table if not exists public.daily_visits (
   views bigint not null default 0,
   primary key (visit_date, path)
 );
--- Preserve the existing site's historical analytics when moving from visit_counts.
--- ON CONFLICT DO NOTHING makes this safe to rerun without duplicating counters.
-insert into public.daily_visits (visit_date, path, views)
-select day, path, views from public.visit_counts
-on conflict (visit_date, path) do nothing;
+-- Preserve historical analytics when the legacy table exists. Fresh installs may not have it.
+do $$
+begin
+  if to_regclass('public.visit_counts') is not null then
+    execute $migrate$
+      insert into public.daily_visits (visit_date, path, views)
+      select day, path, views from public.visit_counts
+      on conflict (visit_date, path) do nothing
+    $migrate$;
+  end if;
+end $$;
 
 -- 5) RLS: public can read content and approved comments; only the configured admin writes.
 alter table public.files enable row level security;
@@ -162,7 +168,7 @@ begin
   if length(v_name) < 1 or length(v_name) > 40 then return 'bad_name'; end if;
   if length(v_body) < 2 or length(v_body) > 1000 then return 'bad_body'; end if;
   if v_kind not in ('comment','question') then return 'bad_kind'; end if;
-  if v_body ~* '(https?://|www\\.|[a-z0-9-]+\\.(com|net|org|ru|xyz|info|top|io|co)\\b)' then return 'links'; end if;
+  if v_body ~* '(https?://|www\.|[a-z0-9-]+\.(com|net|org|ru|xyz|info|top|io|co)\y)' then return 'links'; end if;
   if p_ip is not null and (select count(*) from public.comments where ip_hash=p_ip and created_at > now()-interval '10 minutes') >= 3 then return 'rate'; end if;
   if (select count(*) from public.comments where item_slug=p_slug and created_at > now()-interval '10 minutes') >= 20 then return 'busy'; end if;
   if (select count(*) from public.comments where created_at > now()-interval '1 minute') >= 30 then return 'busy'; end if;
@@ -181,7 +187,7 @@ begin
   if length(v_name) < 1 or length(v_name) > 40 then return 'bad_name'; end if;
   if v_contact is not null and length(v_contact) > 80 then return 'bad_contact'; end if;
   if length(v_body) < 2 or length(v_body) > 1000 then return 'bad_body'; end if;
-  if v_body ~* '(https?://|www\\.|[a-z0-9-]+\\.(com|net|org|ru|xyz|info|top|io|co)\\b)' then return 'links'; end if;
+  if v_body ~* '(https?://|www\.|[a-z0-9-]+\.(com|net|org|ru|xyz|info|top|io|co)\y)' then return 'links'; end if;
   if (select count(*) from public.questions where created_at > now()-interval '10 minutes') >= 10 then return 'busy'; end if;
   if (select count(*) from public.questions where created_at > now()-interval '1 day') >= 100 then return 'busy'; end if;
   insert into public.questions(name,contact,body) values (v_name,v_contact,v_body);
