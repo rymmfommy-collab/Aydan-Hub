@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask us | çábTech</title>
+<meta name="description" content="Send a question to çábTech and get a reply.">
+<link rel="canonical" href="https://x.cabtech.workers.dev/ask">
+<meta name="theme-color" content="#101113">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="application-name" content="çábTech">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="çábTech">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&amp;display=swap">
+<style>
+body{margin:0}
+summary::-webkit-details-marker{display:none}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.page{--bg:#F2F2F2;--panel:#FAFAFA;--ink:#1F1F1F;--muted:#4F4F4F;--card:#E6E6E6;--pill:#FFFFFF;--line:#D3D3D3;--ghost:#EBEBEB;background:var(--bg);color:var(--ink)}
+.page.dark{--bg:#101113;--panel:#17181B;--ink:#F2F2F2;--muted:#B8B8BC;--card:#222327;--pill:#303136;--line:#34353A;--ghost:#202125}
+.hero{background:linear-gradient(90deg,var(--bg) 54%,var(--panel) 54%)}
+.sun,.page.dark .moon{display:none}
+.page.dark .sun{display:block}
+@media (max-width:799px){.hero{background:var(--bg)}}
+.shadow{display:none}
+@media (min-width:1000px){.shadow{display:block;position:absolute;right:62%;bottom:0;width:112%;height:auto;pointer-events:none;filter:brightness(0);opacity:.11;-webkit-mask-image:radial-gradient(circle,#000 1px,transparent 1.5px);mask-image:radial-gradient(circle,#000 1px,transparent 1.5px);-webkit-mask-size:4px 4px;mask-size:4px 4px}}
+.page.dark .shadow{filter:brightness(0) invert(1);opacity:.09}
+
+.row{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.row:hover{text-decoration:none;border-color:var(--ink)}
+.ico{flex:none;width:56px;height:56px;border-radius:15px;background:var(--card) center/cover;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.row b{flex:1;min-width:0;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.get{flex:none;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-transform:uppercase}
+.list{display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:800px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}}
+.gc{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:20px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.gc:hover{text-decoration:none;border-color:var(--ink)}
+.gp{aspect-ratio:4/3;border-radius:13px;background:var(--card) center/cover}
+.gc b{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.note{color:var(--muted);margin:8px 0}
+.cardbox{box-sizing:border-box;width:100%;padding:24px;border-radius:24px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.cardbox small{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cardbox strong{font-weight:500;font-size:24px;overflow-wrap:anywhere}
+.pill{align-self:flex-start;border:0;cursor:pointer;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;font-size:15px}
+.pill:disabled{opacity:.6}
+.pill:hover{text-decoration:none}
+.cardbox input,.cardbox textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--pill);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:0}
+.cardbox textarea{min-height:100px;resize:none}
+.cardbox input:focus,.cardbox textarea:focus{border-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#ask-msg{margin:0;font-size:15px;min-height:1.2em;color:var(--muted)}
+#ask-msg.ok{color:#1a8f5a}#ask-msg.err{color:#c0392b}
+</style>
+</head>
+<body>
+
+<div class="page" id="page" style="min-height: 100vh; font-family: Figtree, sans-serif; line-height: 1.55">
+<div class="hero"><div style="max-width: 1200px; margin: 0 auto; padding: 0 24px"><header style="padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="fill: var(--ink)"><path d="M14 2v19H3Z"></path><path d="M17 8l9 13h-9Z"></path><path d="M2 24h26l-4 5H6Z"></path></svg>çábTech</a>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" id="theme" aria-label="Switch between light and dark mode" style="width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--pill); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="moon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 15.5A9 9 0 0 1 8.500 4a9 9 0 1 0 11.500 11.500Z"></path></svg><svg class="sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"></path></svg></button>
+<details style="position: relative; z-index: 3">
+<summary aria-label="Menu" style="list-style: none; cursor: pointer; width: 48px; height: 48px; border-radius: 999px; background: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" style="stroke: var(--bg)"><path d="M2 2h18M2 8h18M2 14h18" stroke-width="2.5" stroke-linecap="round"></path></svg></summary>
+<nav style="position: absolute; right: 0; top: 58px; min-width: 220px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.18)"><a href="/games" style="padding: 12px 16px">Games</a><a href="/apps" style="padding: 12px 16px">Apps</a><a href="/descriptions" style="padding: 12px 16px">Descriptions</a><a href="/contact" style="padding: 12px 16px">Contact</a><a href="/ask" style="padding: 12px 16px">Ask us</a><a href="/socials" style="padding: 12px 16px">Follow Us</a><a href="https://x.cabtech.workers.dev/qr.png" target="_blank" rel="noopener" style="padding: 12px 16px">Coffee</a></nav>
+</details>
+</div>
+</header><section style="padding: 8px 0 40px; display:flex; flex-direction:column; align-items:flex-start; gap:20px"><p style="margin: 0; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase">[Ask us]</p><h1 style="margin: 0; font-weight: 400; font-size: clamp(42px, 6.4vw, 84px); line-height: 1.04; letter-spacing: -0.03em">Ask us</h1><a href="/" style="padding: 8px 16px; border-radius: 999px; background: var(--pill); font-size: 15px">← Home</a></section></div></div><div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 0"><section style="padding-bottom: 64px"><div class="list"><form class="cardbox" id="ask-form" autocomplete="off"><small>Ask us</small><strong>Send a question</strong>
+<input id="ask-name" placeholder="Your name" maxlength="40" required>
+<input id="ask-contact" placeholder="Email or phone, so we can reply (optional)" maxlength="80">
+<textarea id="ask-body" placeholder="Your question" maxlength="1000" required></textarea>
+<input class="hp" id="ask-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="pill" id="ask-send" type="submit">Send question</button><p id="ask-msg" role="status"></p></form></div></section><footer id="contact" style="border-top: 1px solid var(--line); padding: 28px 0 40px; display: flex; flex-direction: row; justify-content: center; align-items: center; text-align: center; gap: clamp(8px, 3vw, 40px); font-size: clamp(9px, 2.6vw, 16px); white-space: nowrap; color: var(--muted)"><span>© çábTech</span></footer></div></div>
+<script>
+(function () {
+  var db = window.supabase.createClient('https://tvasdkfdizdwkroatgno.supabase.co', 'sb_publishable_UQ0g7DJ4_Um1nrAEd6z4nA_LnMUIcSA');
+  // Visit counter: once per page per visit; never for the admin's browser or automated browsers
+  try {
+    if (!(localStorage.getItem('notrack') || navigator.webdriver)) {
+      var vp = location.pathname.replace(/\/+$/, '') || '/';
+      if (!sessionStorage.getItem('v:' + vp)) { sessionStorage.setItem('v:' + vp, '1'); db.rpc('track_visit', { p_path: vp }).then(function () {}, function () {}); }
+    }
+  } catch (e) {}
+  window.__db = db;
+})();
+</script>
+<script>
+(function () {
+  var db = window.__db, ASK_ERR = { links: 'Please remove links from your message.', busy: 'Too many questions right now. Try again in a few minutes.', bad_name: 'Please enter your name.', bad_body: 'Please write your question (2 to 1000 characters).', bad_contact: 'The contact detail is too long.' };
+  var $ = function (id) { return document.getElementById(id); };
+  $('ask-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var msg = $('ask-msg'), btn = $('ask-send');
+    if ($('ask-hp').value) { msg.className = 'ok'; msg.textContent = 'Got it. We will reply here or by your contact.'; return; }
+    btn.disabled = true; msg.className = ''; msg.textContent = 'Sending...';
+    db.rpc('submit_question', { p_name: $('ask-name').value, p_contact: $('ask-contact').value, p_body: $('ask-body').value }).then(function (r) {
+      if (r.error || !r.data) throw new Error('fail');
+      if (r.data === 'ok') { msg.className = 'ok'; msg.textContent = 'Got it. We will reply here or by your contact.'; $('ask-body').value = ''; }
+      else { msg.className = 'err'; msg.textContent = ASK_ERR[r.data] || 'Could not send. Please try again.'; }
+    }).catch(function () { msg.className = 'err'; msg.textContent = 'Could not send. Please try again.'; }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+<script>
+(function(){var p=document.getElementById('page');
+try{if(localStorage.getItem('cabtech-theme')==='dark')p.classList.add('dark')}catch(e){}
+document.getElementById('theme').addEventListener('click',function(){var d=p.classList.toggle('dark');try{localStorage.setItem('cabtech-theme',d?'dark':'light')}catch(e){}});})();
+</script>
+</body>
+</html>
