@@ -203,7 +203,6 @@ function layout({ title, description, canonical, image, robots, jsonLd, body }) 
 <script>(function(){var t='dark';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 ${robots ? `<meta name="robots" content="${esc(robots)}">` : ''}
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="${SITE_NAME}">
@@ -236,9 +235,9 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <nav class="menu" id="menu" aria-label="Menu">
         <button class="close" id="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
         <a href="/" data-go="home">Home</a>
-        <a href="/?s=games" data-go="games">Games</a>
-        <a href="/?s=apps" data-go="apps">Apps</a>
-        <a href="/?s=links" data-go="links">Descriptions</a>
+        <a href="/games" data-go="games">Games</a>
+        <a href="/apps" data-go="apps">Apps</a>
+        <a href="/descriptions" data-go="links">Descriptions</a>
         <div class="menu-brand">çábTech</div>
     </nav>
 <script>(function(){var m=document.getElementById('menu'),b=document.getElementById('menu-btn');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':''}
@@ -422,7 +421,7 @@ async function handleSitemap(origin) {
   } catch (e) {
     return new Response('Sitemap temporarily unavailable', { status: 503, headers: { 'Retry-After': '60' } });
   }
-  const urls = [`<url><loc>${esc(origin)}/</loc></url>`].concat(
+  const urls = [`<url><loc>${esc(origin)}/</loc></url>`, `<url><loc>${esc(origin)}/games</loc></url>`, `<url><loc>${esc(origin)}/apps</loc></url>`, `<url><loc>${esc(origin)}/descriptions</loc></url>`, `<url><loc>${esc(origin)}/contact</loc></url>`, `<url><loc>${esc(origin)}/ask</loc></url>`, `<url><loc>${esc(origin)}/socials</loc></url>`].concat(
     rows
       .filter((r) => /^[a-z0-9-]+$/.test(r.slug || '') && !String(r.url || '').startsWith('/'))
       .map((r) => {
