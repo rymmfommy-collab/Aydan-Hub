@@ -5,164 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>çábTech Admin</title>
-    <link rel="icon" type="image/webp" href="favicon.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="manifest" href="admin-manifest.json">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#F2F2F2">
     <meta name="application-name" content="çábTech Admin">
     <meta name="apple-mobile-web-app-title" content="çábTech Admin">
-    <link rel="apple-touch-icon" href="logo.webp">
-    <script>(function(){var t='dark';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script>(function(){var t='light';try{t=localStorage.getItem('cabtech-theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
     <style>
-        body { background: #070512; color: white; font-family: 'Inter', sans-serif; padding: 40px 20px; margin: 0; }
-        .container { max-width: 500px; margin: auto; }
-        .admin-brand { display:flex; align-items:center; justify-content:center; gap:14px; margin:0 auto 26px; padding:18px 20px; border:1px solid rgba(255,255,255,.18); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025)); box-shadow:0 14px 40px rgba(0,0,0,.3); }
-        .admin-brand img { width:64px; height:64px; object-fit:cover; border-radius:50%; border:1px solid rgba(255,255,255,.65); box-shadow:0 0 24px rgba(255,255,255,.2); }
-        .admin-brand div { display:flex; flex-direction:column; gap:2px; }
-        .admin-brand strong { font-size:1.55rem; letter-spacing:-.04em; }
-        .admin-brand span { font-size:.66rem; font-weight:800; letter-spacing:.22em; opacity:.62; }
-        body { background:radial-gradient(ellipse at 50% -15%,#252a32 0%,#0b0d10 55%,#050607 100%); }
-        .card { border-color:rgba(255,255,255,.16); box-shadow:0 18px 55px rgba(0,0,0,.3); }
-        @media(max-width:520px){body{padding:24px 14px}.admin-brand{margin-bottom:18px;padding:14px}.admin-brand img{width:54px;height:54px}}
-        .card { background: rgba(255,255,255,0.03); padding: 35px; border-radius: 28px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px); }
-        h2 { font-weight: 900; letter-spacing: 2px; text-align: center; margin: 0 0 30px; }
-        input, select, textarea, button { width: 100%; padding: 16px; margin: 10px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); color: white; box-sizing: border-box; font-family: 'Inter', sans-serif; font-size: 1rem; }
+        /* çábTech design: same colours, fonts and shapes as the home page */
+        html { --bg:#F2F2F2; --panel:#FAFAFA; --ink:#1F1F1F; --muted:#4F4F4F; --card:#E6E6E6; --pill:#FFFFFF; --line:#D3D3D3; --ghost:#EBEBEB; --ok:#1a8f5a; --err:#c0392b; --warn:#a06a00; }
+        html[data-theme="dark"] { --bg:#101113; --panel:#17181B; --ink:#F2F2F2; --muted:#B8B8BC; --card:#222327; --pill:#303136; --line:#34353A; --ghost:#202125; --ok:#3ddc97; --err:#ff7a7a; --warn:#e8b64a; }
+        * { box-sizing: border-box; }
+        body { background: var(--bg); color: var(--ink); font-family: Figtree, sans-serif; line-height: 1.55; margin: 0; padding: 0 20px 48px; }
+        a { color: inherit; }
+        .container { max-width: 560px; margin: auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 0; }
+        .top .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+        .top .brand svg { fill: var(--ink); }
+        .top .brand small { font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+        .card { background: var(--panel); padding: 28px; border-radius: 24px; border: 1px solid var(--line); }
+        h2 { font-weight: 400; font-size: clamp(32px, 7vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-align: left; margin: 0 0 22px; }
+        input, select, textarea { width: 100%; padding: 14px 16px; margin: 8px 0; border-radius: 14px; border: 1px solid var(--line); background: var(--pill); color: var(--ink); font-family: inherit; font-size: 16px; outline: 0; }
+        input:focus, select:focus, textarea:focus { border-color: var(--ink); }
         textarea { resize: vertical; min-height: 110px; }
         input[type="file"] { padding: 12px; }
-        button { background: linear-gradient(45deg, #aeb5bf, #dce1e9); border: none; font-weight: 900; cursor: pointer; text-transform: uppercase; box-shadow: 0 10px 20px rgba(220,225,233,0.3); }
+        button { width: 100%; padding: 14px 20px; margin: 10px 0; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
-        label { font-size: 0.75rem; color: #aeb5bf; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        .hint { font-size: 0.72rem; color: #9299a3; margin: 0 0 4px; }
-        .section-label { margin: 22px 0 4px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); color: #e7e9ee; font-size: 0.8rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+        label { font-size: 13px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; }
+        .hint { font-size: 0.8rem; color: var(--muted); margin: 0 0 4px; }
+        .section-label { margin: 24px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
         .hidden { display: none; }
-        .msg { text-align: center; font-size: 0.85rem; min-height: 1.2em; margin: 8px 0 0; }
-        .msg.err { color: #ff4d4d; }
-        .msg.ok { color: #4dffa6; }
-        .edit-banner { background: rgba(190,198,210,0.18); border: 1px solid rgba(190,198,210,0.5); color: #e7e9ee; border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; margin: 0 0 14px; }
-        #preview { width: 100%; aspect-ratio: 1 / 1; max-height: 320px; border-radius: 12px; background: rgba(0,0,0,0.4) center / cover no-repeat; margin: 10px 0; display: none; }
-        .manage { margin-top: 24px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 0 16px; }
-        .manage > summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+        .msg { text-align: center; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0 0; color: var(--muted); }
+        .msg.err { color: var(--err); }
+        .msg.ok { color: var(--ok); }
+        .edit-banner { background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 14px; padding: 12px 16px; font-size: 0.85rem; margin: 0 0 14px; }
+        #preview { width: 100%; aspect-ratio: 1 / 1; max-height: 320px; border-radius: 16px; background: var(--card) center / cover no-repeat; margin: 10px 0; display: none; }
+        .manage { margin-top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 0 20px; }
+        .manage > summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
         .manage > summary::-webkit-details-marker { display: none; }
-        .manage > summary::after { content: '▾'; color: #aeb5bf; font-size: 1.1rem; transition: transform 0.2s; }
+        .manage > summary::after { content: '▾'; color: var(--muted); font-size: 1.1rem; transition: transform 0.2s; }
         .manage[open] > summary::after { transform: rotate(180deg); }
-        .manage[open] > summary { border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px; }
-        .manage .count { margin-left: auto; margin-right: 12px; background: rgba(190,198,210,0.25); color: #e7e9ee; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; }
-        .group { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; margin-bottom: 12px; padding: 0 16px; }
-        .group summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+        .manage[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+        .manage[open] { padding-bottom: 14px; }
+        .manage .count { margin-left: auto; margin-right: 12px; background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; font-weight: 600; }
+        .group { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; margin-bottom: 12px; padding: 0 16px; }
+        .group summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: '▾'; color: #aeb5bf; font-size: 1.1rem; transition: transform 0.2s; }
+        .group summary::after { content: '▾'; color: var(--muted); font-size: 1.1rem; transition: transform 0.2s; }
         .group[open] summary::after { transform: rotate(180deg); }
-        .group .count { margin-left: auto; margin-right: 12px; background: rgba(190,198,210,0.25); color: #e7e9ee; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; }
-        .group[open] summary { border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .group .count { margin-left: auto; margin-right: 12px; background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; font-weight: 600; }
+        .group[open] summary { border-bottom: 1px solid var(--line); }
+        .group[open] { padding-bottom: 8px; }
         #list { padding: 6px 0 12px; }
-        #list .group { background: rgba(255,255,255,0.02); margin: 10px 0 0; }
-        .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        #list .group { background: var(--bg); margin: 10px 0 0; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
         .item-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .thumb { width: 44px; height: 44px; border-radius: 8px; background: rgba(255,255,255,0.08) center / cover no-repeat; flex-shrink: 0; }
-        .item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .thumb { width: 48px; height: 48px; border-radius: 14px; background: var(--card) center / cover no-repeat; flex-shrink: 0; }
+        .item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
         .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-delete, .btn-edit { width: auto; margin: 0; background: none; box-shadow: none; font-size: 0.7rem; padding: 6px 12px; flex-shrink: 0; }
-        .btn-delete { color: #ff4d4d; border: 1px solid #ff4d4d; }
-        .btn-edit { color: #e7e9ee; border: 1px solid #aeb5bf; }
+        .btn-delete, .btn-edit { width: auto; margin: 0; background: none; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 14px; flex-shrink: 0; }
+        .btn-delete { color: var(--err); border: 1px solid var(--err); }
+        .btn-edit { color: var(--ink); border: 1px solid var(--ink); }
         .legal-btns { display: flex; gap: 10px; margin-top: 10px; }
-        .legal-btn { flex: 1; text-transform: uppercase; font-size: 0.7rem; display: block; text-align: center; text-decoration: none; color: inherit; border-radius: 14px; font-weight: 800; box-sizing: border-box; }
-        .btn-ghost { background: none; box-shadow: none; border: 1px solid rgba(255,255,255,0.2); font-size: 0.75rem; padding: 10px; }
-        .gl-box { margin: 14px 0 6px; padding: 12px 14px 6px; border: 1px solid rgba(190,198,210,0.4); border-radius: 16px; background: rgba(190,198,210,0.07); }
-        .gl-box .gl-n { color: #e7e9ee; font-size: 0.75rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; margin: 4px 0 0; }
-        .gl-box input { margin: 6px 0; padding: 12px; font-size: 0.95rem; }
-        .cm-item { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        .cm-head { font-size: 0.8rem; color: #aeb5bf; margin-bottom: 4px; }
-        .cm-head b { color: #fff; }
-        .cm-tag { display: inline-block; font-size: 0.65rem; font-weight: 900; border-radius: 999px; padding: 1px 8px; margin-left: 6px; text-transform: uppercase; }
-        .cm-tag.pending { background: rgba(255,200,0,0.2); color: #ffd966; }
-        .cm-tag.approved { background: rgba(77,255,166,0.15); color: #4dffa6; }
-        .cm-tag.q { background: rgba(220,225,233,0.2); color: #ffb3f3; }
+        .legal-btn { flex: 1; font-size: 0.8rem; display: block; text-align: center; text-decoration: none; color: var(--ink); border-radius: 999px; font-weight: 600; padding: 12px 8px; }
+        .btn-ghost { background: none; border: 1px solid var(--line); color: var(--ink); font-size: 0.9rem; padding: 12px; }
+        .gl-box { margin: 14px 0 6px; padding: 12px 14px 6px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+        .gl-box .gl-n { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin: 4px 0 0; }
+        .gl-box input { margin: 6px 0; padding: 12px; font-size: 16px; }
+        .cm-item { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+        .cm-head { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+        .cm-head b { color: var(--ink); }
+        .cm-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--card); }
+        .cm-tag.pending { color: var(--warn); }
+        .cm-tag.approved { color: var(--ok); }
+        .cm-tag.q { color: var(--ink); }
         .cm-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0; }
-        .cm-reply { border-left: 3px solid #aeb5bf; background: rgba(190,198,210,0.12); padding: 6px 10px; margin: 6px 0; border-radius: 0 8px 8px 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+        .cm-reply { border-left: 3px solid var(--ink); background: var(--card); padding: 8px 12px; margin: 6px 0; border-radius: 0 12px 12px 0; font-size: 0.9rem; overflow-wrap: anywhere; }
         .cm-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-        .btn-ok { width: auto; margin: 0; background: none; box-shadow: none; font-size: 0.7rem; padding: 6px 12px; color: #4dffa6; border: 1px solid #4dffa6; }
+        .btn-ok { width: auto; margin: 0; background: none; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 14px; color: var(--ok); border: 1px solid var(--ok); }
         .links { text-align: center; margin-top: 16px; }
-        .links a { color: grey; text-decoration: none; font-size: 0.8rem; }
-    
-        /* ---- Light neon theme ---- */
-        #theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 50; width: 40px; height: 40px; padding: 0; margin: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #14102e; background: rgba(255,255,255,0.92); border: 1px solid rgba(190,198,210,0.35); }
-        html[data-theme="dark"] #theme-toggle { color: #fff; background: rgba(7,5,18,0.85); border-color: rgba(255,255,255,0.25); }
-        #theme-toggle svg { width: 20px; height: 20px; } #theme-toggle .moon { display: none; }
-        html:not([data-theme="dark"]) #theme-toggle .sun { display: none; } html:not([data-theme="dark"]) #theme-toggle .moon { display: block; }
+        .links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+        .links a:hover { text-decoration: underline; }
 
-        html:not([data-theme="dark"]) body { background: #ffffff; color: #14102e; }
-        html:not([data-theme="dark"]) .card, html:not([data-theme="dark"]) .manage, html:not([data-theme="dark"]) .group { background: #fff; border-color: rgba(190,198,210,0.25); box-shadow: 0 6px 18px rgba(190,198,210,0.10); }
-        html:not([data-theme="dark"]) #list .group { background: #faf8ff; }
-        html:not([data-theme="dark"]) input, html:not([data-theme="dark"]) select, html:not([data-theme="dark"]) textarea { background: #f6f3ff; border-color: rgba(190,198,210,0.30); color: #14102e; }
-        html:not([data-theme="dark"]) button { color: #fff; }
-        html:not([data-theme="dark"]) .btn-edit { color: #737d89; }
-        html:not([data-theme="dark"]) .btn-ghost { color: #14102e; border-color: rgba(190,198,210,0.35); background: none; }
-        html:not([data-theme="dark"]) .btn-delete { background: none; }
-        html:not([data-theme="dark"]) label, html:not([data-theme="dark"]) .hint { color: #7d8792; }
-        html:not([data-theme="dark"]) .section-label { color: #737d89; border-top-color: rgba(190,198,210,0.2); }
-        html:not([data-theme="dark"]) .edit-banner { color: #737d89; }
-        html:not([data-theme="dark"]) .manage .count, html:not([data-theme="dark"]) .group .count { color: #737d89; }
-        html:not([data-theme="dark"]) .manage[open] > summary, html:not([data-theme="dark"]) .group[open] summary { border-bottom-color: rgba(190,198,210,0.2); }
-        html:not([data-theme="dark"]) .item-row, html:not([data-theme="dark"]) .cm-item { border-bottom-color: rgba(190,198,210,0.15); }
-        html:not([data-theme="dark"]) .thumb, html:not([data-theme="dark"]) #preview { background-color: #efeaff; }
-        html:not([data-theme="dark"]) .gl-box { background: rgba(190,198,210,0.06); }
-        html:not([data-theme="dark"]) .gl-box .gl-n { color: #737d89; }
-        html:not([data-theme="dark"]) .cm-head { color: #7d8792; }
-        html:not([data-theme="dark"]) .cm-head b { color: #14102e; }
-        html:not([data-theme="dark"]) .cm-reply { background: rgba(190,198,210,0.10); }
-        html:not([data-theme="dark"]) .cm-tag.pending { color: #a07800; }
-        html:not([data-theme="dark"]) .cm-tag.approved { color: #0a8a55; background: rgba(10,138,85,0.12); }
-        html:not([data-theme="dark"]) .cm-tag.q { color: #c200a8; }
-        html:not([data-theme="dark"]) .msg.ok { color: #0a8a55; }
-        html:not([data-theme="dark"]) .msg.err { color: #d62828; }
-        html:not([data-theme="dark"]) .btn-ok { color: #0a8a55; border-color: #0a8a55; background: none; }
-        html:not([data-theme="dark"]) .links a { color: #7d8792; }
+        /* Dark / light button */
+        #theme-toggle { width: 48px; height: 48px; padding: 0; margin: 0; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); background: var(--pill); border: 1px solid var(--line); }
+        #theme-toggle svg { width: 24px; height: 24px; } #theme-toggle .sun { display: none; }
+        html[data-theme="dark"] #theme-toggle .sun { display: block; } html[data-theme="dark"] #theme-toggle .moon { display: none; }
 
-        /* "Where should this tile open?" picker: same folded groups as Manage uploads */
-        .dest-current { margin: 8px 0 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(190,198,210,0.45); background: rgba(190,198,210,0.14); font-weight: 800; font-size: 0.9rem; }
-        .dest-current small { display: block; font-weight: 600; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; margin-bottom: 2px; }
-        #dest-picker .group { margin: 10px 0 0; background: rgba(255,255,255,0.02); }
-        #dest-picker .group summary { padding: 14px 0; font-size: 0.9rem; }
-        .dest-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08); cursor: pointer; font-size: 0.9rem; }
+        /* "Where should this tile open?" picker */
+        .dest-current { margin: 8px 0 10px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 0.9rem; }
+        .dest-current small { display: block; font-weight: 500; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+        #dest-picker .group { margin: 10px 0 0; background: var(--bg); }
+        #dest-picker .group summary { padding: 14px 0; font-size: 0.95rem; }
+        .dest-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; font-size: 0.95rem; }
         .dest-opt:first-of-type { border-top: 0; }
-        .dest-opt .dot, .dest-top .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #aeb5bf; box-sizing: border-box; }
-        .dest-opt.on .dot, .dest-top.on .dot { background: #aeb5bf; box-shadow: inset 0 0 0 3px #1a1233; }
-        .dest-opt.on { font-weight: 800; }
-        .dest-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.03); cursor: pointer; font-weight: 800; font-size: 0.9rem; }
-        html:not([data-theme="dark"]) .dest-opt { border-top-color: rgba(190,198,210,0.2); }
-        html:not([data-theme="dark"]) .dest-opt.on .dot, html:not([data-theme="dark"]) .dest-top.on .dot { box-shadow: inset 0 0 0 3px #fff; }
-        html:not([data-theme="dark"]) .dest-top { background: #fff; border-color: rgba(190,198,210,0.25); }
-        html:not([data-theme="dark"]) #dest-picker .group { background: #faf8ff; }
-        html:not([data-theme="dark"]) .dest-current { background: rgba(190,198,210,0.10); }
+        .dest-opt .dot, .dest-top .dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); }
+        .dest-opt.on .dot, .dest-top.on .dot { background: var(--ink); box-shadow: inset 0 0 0 3px var(--panel); }
+        .dest-opt.on { font-weight: 600; }
+        .dest-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+
         /* Visits tile */
-        #visits { margin-bottom: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px 16px; }
-        #visits .vhd { display: flex; align-items: center; justify-content: space-between; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; font-size: 0.95rem; }
-        #visits .vref { width: auto; margin: 0; padding: 5px 12px; font-size: 0.68rem; letter-spacing: 0.06em; background: none; box-shadow: none; border: 1px solid rgba(190,198,210,0.5); color: #e7e9ee; border-radius: 999px; }
-        #visits .v3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-        #visits .st { border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 4px; text-align: center; }
-        #visits .st b { display: block; font-size: 1.5rem; line-height: 1.1; }
-        #visits .st span { font-size: 0.66rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.08em; }
-        #visits .ch { display: block; font-size: 0.7rem; font-weight: 800; min-height: 1em; margin-top: 2px; }
-        #visits .up { color: #2ee59d; } #visits .down { color: #ff7a8a; } #visits .flat { opacity: 0.6; }
-        #visits .vmsg { font-size: 0.75rem; opacity: 0.7; margin: 8px 0 0; }
-        html:not([data-theme="dark"]) #visits { background: #fff; border-color: rgba(190,198,210,0.25); box-shadow: 0 6px 18px rgba(190,198,210,0.10); }
-        html:not([data-theme="dark"]) #visits .st { border-color: rgba(190,198,210,0.25); }
-        html:not([data-theme="dark"]) #visits .vref { color: #737d89; }
-        html:not([data-theme="dark"]) #visits .up { color: #11925e; }
+        #visits { margin-bottom: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 18px 20px; }
+        #visits .vhd { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 17px; }
+        #visits .vref { width: auto; margin: 0; padding: 7px 16px; font-size: 0.8rem; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; }
+        #visits .v3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+        #visits .st { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 12px 4px; text-align: center; }
+        #visits .st b { display: block; font-size: 1.7rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+        #visits .st span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+        #visits .ch { display: block; font-size: 0.72rem; font-weight: 700; min-height: 1em; margin-top: 2px; letter-spacing: 0; text-transform: none; }
+        #visits .up { color: var(--ok); } #visits .down { color: var(--err); } #visits .flat { color: var(--muted); }
+        #visits .vmsg { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
     </style>
 </head>
 <body>
-    <button id="theme-toggle" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode" onclick="(function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}})()">
+    <div class="container">
+        <header class="top">
+            <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M14 2v19H3Z"></path><path d="M17 8l9 13h-9Z"></path><path d="M2 24h26l-4 5H6Z"></path></svg>çábTech <small>Admin</small></a>
+            <button id="theme-toggle" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode" onclick="(function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('cabtech-theme',n)}catch(e){}})()">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
-    <div class="container">
-        <div class="admin-brand"><img src="logo.webp" alt="çábTech logo"><div><strong>çábTech</strong><span>ADMIN CONSOLE</span></div></div>
+        </header>
 
         <!-- LOGIN -->
         <div class="card" id="login-view">
-            <h2>ADMIN LOGIN</h2>
+            <h2>Admin login</h2>
             <input type="email" id="email" placeholder="Email" autocomplete="username">
             <input type="password" id="password" placeholder="Password" autocomplete="current-password">
             <button id="login-btn">Log in</button>
@@ -182,7 +152,7 @@
                 <p class="vmsg" id="v-msg"></p>
             </div>
             <div class="card">
-                <h2 id="form-title">UPLOAD</h2>
+                <h2 id="form-title">Upload</h2>
                 <div class="edit-banner hidden" id="edit-banner">Editing an existing item. Leave the photo empty to keep the current one.</div>
 
                 <label for="title">Title</label>
@@ -299,7 +269,6 @@
         const SUPABASE_URL = 'https://tvasdkfdizdwkroatgno.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_UQ0g7DJ4_Um1nrAEd6z4nA_LnMUIcSA';
         const BUCKET = 'photos';
-        const ADMIN_EMAIL = 'rymmfommy@gmail.com';
         const MAX_BYTES = 15 * 1024 * 1024; // 15 MB in; photos are shrunk before upload
         const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
@@ -337,20 +306,10 @@
             if (loggedIn) { try { localStorage.setItem('notrack', '1'); } catch (e) {} loadList(); loadComments(); loadQuestions(); loadVisits(); }
         }
 
-        async function verifyAdminSession() {
-            const { data, error } = await supabaseClient.auth.getSession();
-            const user = data && data.session && data.session.user;
-            const allowed = !error && user && String(user.email || '').toLowerCase() === ADMIN_EMAIL;
-            if (user && !allowed) await supabaseClient.auth.signOut();
-            showView(!!allowed);
-            if (user && !allowed) say('login-msg', 'This account is not authorised for the admin dashboard.', 'err');
-        }
-
         async function login() {
             const email = $('email').value.trim();
             const password = $('password').value;
             if (!email || !password) return say('login-msg', 'Enter email and password', 'err');
-            if (email.toLowerCase() !== ADMIN_EMAIL) return say('login-msg', 'This account is not authorised for the admin dashboard.', 'err');
             $('login-btn').disabled = true;
             say('login-msg', 'Logging in...');
             const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -358,7 +317,7 @@
             if (error) return say('login-msg', 'Login failed: ' + error.message, 'err');
             $('password').value = '';
             say('login-msg', '');
-            await verifyAdminSession();
+            showView(true);
         }
 
         async function logout() {
@@ -486,9 +445,8 @@
             buildDestOptions('');
             toggleHomeDest();
             $('photo').value = '';
-            if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
             $('preview').style.display = 'none';
-            $('form-title').textContent = 'UPLOAD';
+            $('form-title').textContent = 'Upload';
             $('save-btn').textContent = 'Push to Hub';
             $('edit-banner').classList.add('hidden');
             $('cancel-btn').classList.add('hidden');
@@ -514,7 +472,7 @@
             } else {
                 $('preview').style.display = 'none';
             }
-            $('form-title').textContent = 'EDIT ITEM';
+            $('form-title').textContent = 'Edit item';
             $('save-btn').textContent = 'Save changes';
             $('edit-banner').classList.remove('hidden');
             $('cancel-btn').classList.remove('hidden');
@@ -537,7 +495,7 @@
             if (!list.length) { box.innerHTML = '<p class="msg">No comments yet.</p>'; return; }
             box.innerHTML = list.map(c => `
                 <div class="cm-item" data-id="${esc(c.id)}">
-                    <div class="cm-head"><b>${esc(c.name)}</b> on <a href="/app/${esc(c.item_slug)}" target="_blank" rel="noopener" style="color:#737d89">${esc(c.item_slug)}</a>
+                    <div class="cm-head"><b>${esc(c.name)}</b> on <a href="/app/${esc(c.item_slug)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(c.item_slug)}</a>
                         <span class="cm-tag ${esc(c.status)}">${esc(c.status)}</span>${c.kind === 'question' ? '<span class="cm-tag q">question</span>' : ''}
                         · ${esc(String(c.created_at).slice(0, 10))}</div>
                     <div class="cm-body">${esc(c.body)}</div>
@@ -713,97 +671,68 @@
             const title = $('title').value.trim();
             const category = $('category').value;
             const gl = readGameLinks();
-            const dest = category === 'HOME' ? $('dest').value : '';
+            const dest = $('category').value === 'HOME' ? $('dest').value : '';
             const link = dest || webUrl($('url').value.trim()) || (gl.links[0] && gl.links[0].url) || null;
             const file = $('photo').files[0];
             let image_url = $('image_url').value.trim();
-            const oldItem = editingId ? itemsById[String(editingId)] : null;
-            const oldImageUrl = oldItem && oldItem.image_url ? oldItem.image_url : '';
-            let uploadedPath = null;
 
             if (!title) return say('save-msg', 'Add a title', 'err');
             if (gl.error) return say('save-msg', gl.error, 'err');
             if (!link) return say('save-msg', 'The link must start with https://', 'err');
-            if (image_url && !webUrl(image_url)) return say('save-msg', 'Image link must start with http:// or https://', 'err');
-            if (!file && !webUrl(image_url) && !webUrl(oldImageUrl)) return say('save-msg', 'Pick a photo or paste an image link', 'err');
+            if (!file && !webUrl(image_url)) return say('save-msg', 'Pick a photo or paste an image link', 'err');
             if (file) {
                 if (!ALLOWED_TYPES.includes(file.type)) return say('save-msg', 'Photo must be JPG, PNG, WEBP or GIF', 'err');
                 if (file.size > MAX_BYTES) return say('save-msg', 'Photo is too big (max 15 MB)', 'err');
             }
-            // If editing without selecting a replacement, keep the current image.
-            if (!file && !image_url && oldImageUrl) image_url = oldImageUrl;
 
             let slug = slugify($('slug').value.trim() || title);
             if (!slug) slug = 'item-' + Math.random().toString(36).slice(2, 8);
 
             $('save-btn').disabled = true;
             say('save-msg', file ? 'Uploading photo...' : 'Saving...');
+
             try {
                 if (file) {
                     say('save-msg', 'Resizing photo...');
                     const tile = await toTile(file, category === 'HOME');
-                    if (!tile || !tile.blob) throw new Error('The selected image could not be processed.');
                     say('save-msg', 'Uploading photo...');
-                    uploadedPath = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + tile.ext;
-                    const { error: upErr } = await supabaseClient.storage.from(BUCKET).upload(uploadedPath, tile.blob, { contentType: tile.type, upsert: false });
+                    const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + tile.ext;
+                    const { error: upErr } = await supabaseClient.storage.from(BUCKET).upload(path, tile.blob, { contentType: tile.type });
                     if (upErr) throw upErr;
-                    image_url = supabaseClient.storage.from(BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
+                    image_url = supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
                 }
 
                 const build = s => ({
                     title, image_url, category, url: link, slug: s, links: gl.links,
-                    description: orNull('description'), version: orNull('version'),
-                    developer: orNull('developer'), license: orNull('license'), size: orNull('size')
+                    description: orNull('description'),
+                    version: orNull('version'),
+                    developer: orNull('developer'),
+                    license: orNull('license'),
+                    size: orNull('size')
                 });
                 const write = s => editingId
-                    ? supabaseClient.from('files').update(build(s)).eq('id', editingId).select('id')
-                    : supabaseClient.from('files').insert([build(s)]).select('id');
+                    ? supabaseClient.from('files').update(build(s)).eq('id', editingId)
+                    : supabaseClient.from('files').insert([build(s)]);
 
-                let { error, data: savedRows } = await write(slug);
+                let { error } = await write(slug);
+                // 23505 = that page address is already taken: add a short suffix and try once more
                 if (error && error.code === '23505') {
                     slug = slug + '-' + Math.random().toString(36).slice(2, 6);
-                    ({ error, data: savedRows } = await write(slug));
+                    ({ error } = await write(slug));
                 }
                 if (error) throw error;
-                if (!savedRows || savedRows.length !== 1) {
-                    throw new Error('No item was updated. It may have been deleted; refresh the list and try again.');
-                }
 
-                // Delete the previous bucket object only after the database write succeeded.
-                // External image URLs are left untouched.
-                if (oldImageUrl && oldImageUrl !== image_url) {
-                    const oldPath = storageObjectPath(oldImageUrl);
-                    if (oldPath) {
-                        const { error: removeError } = await supabaseClient.storage.from(BUCKET).remove([oldPath]);
-                        if (removeError) console.warn('Old image cleanup failed:', removeError.message);
-                    }
-                }
                 const wasEditing = !!editingId;
                 resetForm();
                 say('save-msg', wasEditing ? 'Changes saved.' : 'Saved. It is live on the site.', 'ok');
-                await loadList();
+                loadList();
+                // Quietly tell search engines about the new or changed page
                 pingSearch({ slugs: [slug] });
             } catch (e) {
-                // Avoid leaving newly uploaded, unreferenced objects after a failed database write.
-                if (uploadedPath) {
-                    const { error: cleanupError } = await supabaseClient.storage.from(BUCKET).remove([uploadedPath]);
-                    if (cleanupError) console.warn('Temporary image cleanup failed:', cleanupError.message);
-                }
                 say('save-msg', 'Failed: ' + (e.message || e), 'err');
             } finally {
                 $('save-btn').disabled = false;
             }
-        }
-
-        function storageObjectPath(publicUrl) {
-            try {
-                const u = new URL(publicUrl);
-                const expectedOrigin = new URL(SUPABASE_URL).origin;
-                const marker = '/storage/v1/object/public/' + BUCKET + '/';
-                if (u.origin !== expectedOrigin || !u.pathname.startsWith(marker)) return null;
-                const objectPath = decodeURIComponent(u.pathname.slice(marker.length));
-                return objectPath && !objectPath.split('/').some(part => part === '.' || part === '..') ? objectPath : null;
-            } catch (e) { return null; }
         }
 
         // ---------- Delete ----------
@@ -813,11 +742,11 @@
             const { error } = await supabaseClient.from('files').delete().eq('id', id);
             if (error) return alert('Delete failed: ' + error.message);
 
-            // Also remove the photo file if it lives in our bucket.
-            const photoPath = row && row.image_url ? storageObjectPath(row.image_url) : null;
-            if (photoPath) {
-                const { error: photoError } = await supabaseClient.storage.from(BUCKET).remove([photoPath]);
-                if (photoError) console.warn('Deleted item, but its photo cleanup failed:', photoError.message);
+            // Also remove the photo file if it lives in our bucket
+            const marker = '/storage/v1/object/public/' + BUCKET + '/';
+            if (row && row.image_url && row.image_url.includes(marker)) {
+                const path = decodeURIComponent(row.image_url.split(marker)[1].split('?')[0]);
+                await supabaseClient.storage.from(BUCKET).remove([path]);
             }
             if (String(editingId) === String(id)) resetForm();
             loadList();
@@ -846,15 +775,11 @@
             const ed = e.target.closest('.btn-edit');
             if (ed) startEdit(ed.dataset.id);
         });
-        let previewObjectUrl = null;
         $('photo').addEventListener('change', () => {
             const f = $('photo').files[0];
-            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
-            previewObjectUrl = null;
             const p = $('preview');
             if (!f) { p.style.display = 'none'; return; }
-            previewObjectUrl = URL.createObjectURL(f);
-            p.style.backgroundImage = "url('" + previewObjectUrl + "')";
+            p.style.backgroundImage = "url('" + URL.createObjectURL(f) + "')";
             p.style.display = 'block';
             fitPreview();
         });
@@ -867,11 +792,7 @@
         toggleGameLinks();
         buildDestOptions('');
         toggleHomeDest();
-        verifyAdminSession();
-        supabaseClient.auth.onAuthStateChange(function (_event, session) {
-            const user = session && session.user;
-            if (!user || String(user.email || '').toLowerCase() !== ADMIN_EMAIL) showView(false);
-        });
+        supabaseClient.auth.getSession().then(({ data }) => showView(!!data.session));
     </script>
 </body>
 </html>
